@@ -843,7 +843,10 @@ export default function App() {
     setIsTtsLoading(true);
 
     try {
-      const apiKey = import.meta.env.VITE_GEMINI_API_KEY || "AQ.Ab8RN6IuPLWYXUeGoF_Rz2j3CeNP_Jal6j9_waQw2cP932sfFw";
+      const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
+      if (!apiKey) {
+        throw new Error("VITE_GEMINI_API_KEY not configured");
+      }
       const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
 
       const systemPrompt = "Bicaralah dalam Bahasa Indonesia dengan nada suara Bu Guru SD yang sangat ramah, hangat, penuh kasih sayang, bersemangat, dan jelas untuk siswa kelas 2 SD.";
